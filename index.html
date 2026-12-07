@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rocket Engineer (G0184) — 2D Space Launch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hud-bar" aria-label="Rocket Telemetry HUD">
+      <div class="brand">
+        <div class="rocket-emblem" aria-hidden="true">🚀</div>
+        <div class="brand-text">
+          <div class="brand-title-row">
+            <h1>ROCKET ENGINEER</h1>
+            <span class="level-badge" id="levelBadge">LVL 1 / 4</span>
+          </div>
+          <span class="subtitle" id="levelSubtitle">Basic Rocket Launch</span>
+        </div>
+      </div>
+
+      <div class="telemetry-group">
+        <div class="stat-pill">
+          <span class="stat-label">FUEL</span>
+          <div class="mini-bar"><div class="mini-fill fuel-fill" id="fuelFill"></div></div>
+          <span class="stat-value" id="hudFuel">100%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">THRUST</span>
+          <div class="mini-bar"><div class="mini-fill thrust-fill" id="thrustFill"></div></div>
+          <span class="stat-value" id="hudThrust">50%</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">ALT</span>
+          <span class="stat-value" id="hudAlt">0m</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">TIMER</span>
+          <span class="stat-value" id="hudTimer">--</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">SCORE</span>
+          <span class="stat-value" id="hudScore">0</span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button id="soundBtn" class="btn-space" type="button">Sound: ON</button>
+        <button id="pauseBtn" class="btn-space" type="button">Pause</button>
+        <button id="levelsBtn" class="btn-space" type="button">Levels</button>
+        <button id="restartBtn" class="btn-space" type="button">Restart</button>
+      </div>
+    </header>
+
+    <main class="stage-container">
+      <div class="canvas-frame">
+        <canvas id="gameCanvas" width="960" height="560" tabindex="0" aria-label="Rocket Engineer Canvas"></canvas>
+      </div>
+
+      <section id="menuOverlay" class="overlay" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+        <div class="card">
+          <h2 id="menuTitle">ROCKET ENGINEER (G0184)</h2>
+          <p class="desc">Balance fuel and thrust to launch your rocket, dodge space hazards, and reach the target landing zone.</p>
+          <ul class="instructions">
+            <li><kbd>Space</kbd> Launch rocket from the pad.</li>
+            <li><kbd>↑</kbd> / <kbd>↓</kbd> Increase or decrease thrust (watch instability above 85%!).</li>
+            <li><kbd>←</kbd> / <kbd>→</kbd> Steer left and right in flight.</li>
+          </ul>
+          <div class="actions">
+            <button id="playBtn" class="btn-space btn-primary" type="button">Start Mission</button>
+            <button id="menuLevelsBtn" class="btn-space" type="button">Select Level</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="levelSelectOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="levelsTitle">
+        <div class="card wide-card">
+          <div class="level-select-header">
+            <h2 id="levelsTitle">MISSION SELECT</h2>
+            <button id="closeLevelsBtn" class="btn-space" type="button">Back</button>
+          </div>
+          <div id="levelCardsGrid" class="level-cards-grid"></div>
+        </div>
+      </section>
+
+      <section id="pauseOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+        <div class="card">
+          <h2 id="pauseTitle">MISSION PAUSED</h2>
+          <p class="desc">Flight telemetry suspended.</p>
+          <div class="actions">
+            <button id="resumeBtn" class="btn-space btn-primary" type="button">Resume</button>
+            <button id="pauseRestartBtn" class="btn-space" type="button">Restart</button>
+            <button id="pauseMenuBtn" class="btn-space" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+        <div id="resultCard" class="card">
+          <h2 id="resultTitle">MISSION ACCOMPLISHED!</h2>
+          <p id="resultBody">Rocket reached the target zone safely.</p>
+          <div class="actions">
+            <button id="nextLevelBtn" class="btn-space btn-primary hidden" type="button">Next Level</button>
+            <button id="retryBtn" class="btn-space" type="button">Restart</button>
+            <button id="resultMenuBtn" class="btn-space" type="button">Main Menu</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
